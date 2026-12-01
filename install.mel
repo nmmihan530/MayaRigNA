@@ -1,0 +1,47 @@
+global proc ScriptLocator() {}; // dummy function to help find the path of the plugin
+string $installFileInfo = `whatIs ScriptLocator`; // make a string variable $installFileInfo, and the value is the information of the ScriptLocator function 
+string $installerPath = `substring $installFileInfo 25 999`; // Getting the absolution path of install.mel
+
+string $pluginDir = `dirname $installerPath`;
+
+string $srcDir = $pluginDir + "/src/";
+string $toolsDir = $srcDir + "mayaRiggingTools/tools/";
+string $iconDir = $pluginDir + "/assets/icons/";
+
+global proc AddPluginToShelf(string $scriptName, string $label)
+{
+    // global means we are referencing the global variable created earlier 
+    global string $srcDir; 
+    global string $toolsDir;
+    global string $iconDir;
+
+    // we are making a tring that is the pythin code that will be run when the self button is clicked.
+    // \n means new line 
+    string $addPathCmd = "import sys\n";
+
+    // \" means we are adding a " character to the string, not saything this is thrr end of the string.
+    $addPathCmd += "if \"" + $srcDir + " \" not in sys.path: \n";
+
+    // \t means add a tab 
+    $addPathCmd += "\tsys.path.append(\"" +$srcDir + "\")\n";
+
+    string $command = $addPathCmd + "exec(open(\"" +$toolsDir + $scriptName + ".py" + "\").read())";
+
+    // gives us the current selected shelf in maya
+    string $currentShelf = `tabLayout -q -selectTab "ShelfLayout"`;
+
+    // set the parent UI element for any future new UI element 
+    setParent $currentShelf; 
+
+    string $iconPath = "pythonFamily.png";
+
+    string $foundIconPath = $iconDir + $scriptName + ".png";
+    if(`filetest -f $foundIconPath`)
+    {
+        $iconPath = $foundIconPath;
+    }
+
+    shelfButton -c $command -stp "python" -l $label -iol $label -image $iconPath;
+}   
+
+AddPluginToShelf("limbRigger", "Limber Rigger");
