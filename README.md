@@ -1,4 +1,4 @@
-# Maya Rigging Tools
+# Maya Rigging Tools And Texture Assigner 
 
 -----------------------
 Tools that speed up rigging and look development in Autodesk Maya. Each tool gets its own button on the Maya shelf.
