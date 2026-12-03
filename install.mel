@@ -45,3 +45,4 @@ global proc AddPluginToShelf(string $scriptName, string $label)
 }   
 
 AddPluginToShelf("limbRigger", "Limber Rigger");
+AddPluginToShelf("textureAssigner", "Texture Assigner");
